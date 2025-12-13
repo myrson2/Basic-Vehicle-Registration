@@ -1,4 +1,7 @@
 public class Motorcycle extends Vehicle {
+    public final static int sportBikeFee = 15;
+    public final static int motorBaseFee = 60;
+
     private int engineCapacity;
     private boolean hasSidecar;
     private boolean isSportsBike;
@@ -20,21 +23,11 @@ public class Motorcycle extends Vehicle {
         return hasSidecar;
     }
 
-    @Override 
-    public double applyDiscount(){
-        int currDate = 2025;
-        double discount = 0;
-        if(currDate - super.getYear() > 10){
-            discount = calculateRegistrationFee() * .10; 
-        }
-        return calculateRegistrationFee() - discount;
-    }
-
      @Override
     public int calculateRegistrationFee(){
-        int fee = 60;
-            if(engineCapacity > 500) fee += 0;
-            if(isSportsBike) fee += 15;
+        int fee = motorBaseFee;
+            if(engineCapacity > 500) fee += 20;
+            if(isSportsBike) fee += sportBikeFee;
         return fee;
     }
 
@@ -45,7 +38,6 @@ public class Motorcycle extends Vehicle {
         System.out.println("Engine Capacity: " + engineCapacity);
         System.out.println("Has Side Car: " + hasSidecar);
         System.out.println("Sports Bike: " + isSportsBike);
-        System.out.println("Registration fee: " + applyDiscount());
         System.out.println();
     }
 

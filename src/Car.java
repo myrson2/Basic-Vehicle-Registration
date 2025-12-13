@@ -1,4 +1,8 @@
 public class Car extends Vehicle{
+    public final static int baseFeeCar = 100;
+    public final static int electricCarBaseFee = 50;
+    public final static int sunRoofCharge = 20;
+
     private int numberOfDoors;
     private boolean isElectric;
     private boolean hasSunroof;
@@ -33,14 +37,14 @@ public class Car extends Vehicle{
 
     @Override
     public int calculateRegistrationFee(){
-        int fee = 100;
-            if(isElectric){
-                fee = 50;
-            } else {
-                fee += 30;
-            }
+        int fee = 0;
+        if(isElectric){
+            fee = electricCarBaseFee;
+        } else {
+            fee = baseFeeCar;
+        }
 
-            if(hasSunroof) fee += 20;
+        if(hasSunroof) fee += sunRoofCharge;
 
         return fee;
     }

@@ -1,4 +1,6 @@
 public class CommercialVehicle extends Vehicle{
+    public final static int commercialBaseFee = 200;
+
     private double cargoCapacity;
     private String businessPermit;
 
@@ -18,22 +20,27 @@ public class CommercialVehicle extends Vehicle{
 
     @Override
      public int calculateRegistrationFee(){
-        final int baseFee = 200;
-        int total = 0;
+        int fee = commercialBaseFee;
         if(cargoCapacity > 1000){
-            total = baseFee + 50;
+            fee += 50;
         } 
 
         if(2025 - super.getYear() > 8){
             int tax = 20;
-            total += tax;
+            fee += tax;
         }
 
-        return total;
+        return fee;
     }
 
     @Override
     public String determineInspectionSchedule(){
         return "4 Months";
+    }
+
+    @Override
+    public boolean validateRegistration() {
+        if(super.validateRegistration() || businessPermit == null) return false;
+        return true;
     }
 }

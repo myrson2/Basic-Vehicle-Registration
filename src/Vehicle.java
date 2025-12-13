@@ -40,17 +40,23 @@ public class Vehicle {
         System.out.println("\n===== Vehicle Information =====\n");
         System.out.println("Brand: " + brand);
         System.out.println("Model: " + model);
-        System.out.println("Year: " + year);
+        System.out.println("Age: " + calculateVehicleAge());
         System.out.println("License Number: " + licenseNumber);
         System.out.println("Fuel Type: " + fuelType);
         
     }
 
-    public boolean validateRegistration(){
-        if(!(2025 - year >= 1990) || licenseNumber == 0 || owner.getContactNumber().length() != 11) return false;
-        
-        return true;
+    public int calculateVehicleAge(){
+        return 2025 - year;
     }
+
+    public boolean validateRegistration() {
+        return year >= 1990
+            && licenseNumber != 0
+            && owner.getContactNumber() != null
+            && owner.getContactNumber().length() == 11;
+    }
+
 
     public int calculateRegistrationFee(){
         return 0;
